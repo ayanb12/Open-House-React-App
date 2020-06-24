@@ -7,6 +7,7 @@ import { Provider } from "react-redux";
 import history from "./routes/history";
 import paidReducer from "./pages/Paid/reducer";
 import dueReducer from "./pages/Due/reducer";
+import overDueReducer from "./pages/OverDue/reducer";
 import { combineReducers } from "redux";
 
 import { createStore, applyMiddleware } from "redux";
@@ -16,6 +17,7 @@ import thunk from "redux-thunk";
 const rootReducer = combineReducers({
   paid: paidReducer,
   due: dueReducer,
+  overDue: overDueReducer,
 });
 
 const initialState = {};

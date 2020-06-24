@@ -3,7 +3,7 @@ import { Switch } from "react-router-dom";
 import Route from "./Route";
 import Paid from "../pages/Paid/Paid";
 import Due from "../pages/Due/Due";
-import { OverDue } from "../pages/OverDue";
+import OverDue from "../pages/OverDue/OverDue";
 
 export default function AppRoutes() {
   return (

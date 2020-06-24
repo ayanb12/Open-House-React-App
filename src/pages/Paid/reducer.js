@@ -1,4 +1,4 @@
-import { PAID_FETCH_SUCCESS, PAID_FETCH_FAILURE } from '../actions/types';
+import { PAID_FETCH_SUCCESS, PAID_FETCH_FAILURE } from "./types";
 
 const initialState = {
   paidData: [],

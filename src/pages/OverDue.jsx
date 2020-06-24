@@ -13,7 +13,6 @@ Invoice Month
 Invoice Amount
 OverDue Days
 Late Fee Amount
-
 */
 
 const colums = [

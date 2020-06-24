@@ -1,11 +1,32 @@
-import React from 'react';
-import './App.css';
-import { Header } from './components/Header';
-import { Router } from 'react-router-dom';
-import AppRoutes from './routes/AppRoutes';
-import { Provider } from 'react-redux';
-import store from './store';
-import history from './routes/history';
+import React from "react";
+import "./App.css";
+import { Header } from "./components/Header";
+import { Router } from "react-router-dom";
+import AppRoutes from "./routes/AppRoutes";
+import { Provider } from "react-redux";
+import history from "./routes/history";
+import paidReducer from "./pages/Paid/reducer";
+import dueReducer from "./pages/Due/reducer";
+import { combineReducers } from "redux";
+
+import { createStore, applyMiddleware } from "redux";
+import { composeWithDevTools } from "redux-devtools-extension";
+import thunk from "redux-thunk";
+
+const rootReducer = combineReducers({
+  paid: paidReducer,
+  due: dueReducer,
+});
+
+const initialState = {};
+
+const middleware = [thunk];
+
+const store = createStore(
+  rootReducer,
+  initialState,
+  composeWithDevTools(applyMiddleware(...middleware))
+);
 
 function App() {
   return (

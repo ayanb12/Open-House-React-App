@@ -1,9 +1,9 @@
-import React from 'react';
-import { Switch } from 'react-router-dom';
-import Route from './Route';
-import Paid from '../pages/Paid';
-import { Due } from '../pages/Due';
-import { OverDue } from '../pages/OverDue';
+import React from "react";
+import { Switch } from "react-router-dom";
+import Route from "./Route";
+import Paid from "../pages/Paid/Paid";
+import Due from "../pages/Due/Due";
+import { OverDue } from "../pages/OverDue";
 
 export default function AppRoutes() {
   return (

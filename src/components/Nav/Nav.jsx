@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from "react";
 import { useLocation } from "react-router-dom";
-import logout from "../logout.svg";
+import logout from "../../logout.svg";
 const navs = [
   {
     path: "/",

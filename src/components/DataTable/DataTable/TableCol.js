@@ -97,7 +97,7 @@ const TableCol = ({ column, sortIcon, filter }) => {
     dispatch({
       type: "FILTER_CHANGE",
       filterColumn: column.selector,
-      filterValue: e,
+      filterValue: e.toLowerCase(),
       selectedColumn: column,
       pagination,
       visibleOnly: selectableRowsVisibleOnly,

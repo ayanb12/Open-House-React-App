@@ -253,7 +253,7 @@ const DataTable = memo(
         if (!data && data.length === 0) return [];
         const customFilterFunction = (row) => {
           if (!row[filterColumn]) return true;
-          return row[filterColumn].startsWith(filterValue);
+          return row[filterColumn].toLowerCase().startsWith(filterValue);
         };
 
         return [...data].filter(customFilterFunction);

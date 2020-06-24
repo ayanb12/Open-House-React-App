@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+html,
+body {
+  padding: 0;
+  margin: 0;
+
+  font-family: "Roboto", sans-serif;
+}
+
+.container {
+  padding: 10px 10px;
+}
+.header {
+  background: #fce6df;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+}
+
+.header div {
+  flex: 1;
+  align-items: flex-start;
+  justify-content: start;
+  vertical-align: middle;
+  padding: 0.2em;
+}
+
+.header div:first-child {
+  text-align: left;
+}
+
+.header div:last-child {
+  flex: 2;
+  text-align: right;
+}
+nav {
+  padding-top: 35px;
+  min-width: 800px;
+  float: right;
+}
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav ul li {
+  flex: 1;
+  align-items: flex-start;
+  max-width: 100px;
+}
+
+nav ul li:last-child {
+  margin-right: 30px;
+}
+nav ul li:last-child img {
+  position: relative;
+  bottom: 5px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 18px;
+  line-height: 21px;
+  padding: 5px;
+  color: #000000;
+}
+
+nav ul li.active a,
+nav ul li a:hover {
+  border-bottom: 3px solid #f15d34;
+}
+
+.info-container {
+  position: relative;
+}
+
+.info-container > div {
+  padding: 2px 10px;
+  width: 400px;
+  border-bottom: 1px solid #fce6df;
+}
+
+.info-container > div:last-child {
+  border-bottom: 0;
+}
+
+.info-container > div > label {
+  padding: 10px;
+  font-weight: bolder;
+  width: 200px;
+  display: inline-block;
+}
+
+.info-container > div > button {
+  background: #f15d34;
+  outline: none;
+  border: 0;
+  padding: 7px 20px;
+  color: #fff;
+  float: right;
+}
+
+.info-container > div > button:hover {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.info-container .close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 1.3em;
+  font-weight: bolder;
+}
+
+.info-container .close:hover {
+  cursor: pointer;
+}
+
+.rdt_Pagination_perpage {
+  padding-top: 0;
+  justify-content: left !important;
+}
+
+.rdt_TableFooter .rdt_TableCol {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+
+.rdt_TableFooter .totalamount {
+  position: relative;
+  right: 12px;
+}
+
+.rdt_TableHeader {
+  display: none !important;
+}
+
+.rdt_TableHeadRowFilter .rdt_TableCol {
+  background-color: #fff;
+}
+.rdt_TableHeadRowFilter .rdt_TableCol_filter {
+  padding: 10px;
+}
+
+.rdt_TableHeadRowFilter .rdt_TableCol_filter:focus {
+  outline: none;
+}
+
+.rdt_TableHeadRowFilter .rdt_TableCol_filter + button {
+  background-color: #fff;
+  border: 0;
+  color: #000;
+  font-weight: bolder;
+  outline: none;
+}
+
+.rdt_TableHeadRowFilter .rdt_TableCol_filter + button:hover {
+  cursor: pointer;
+}

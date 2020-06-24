@@ -5,9 +5,9 @@ import { Router } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import { Provider } from "react-redux";
 import history from "./routes/history";
-import paidReducer from "./pages/Paid/reducer";
-import dueReducer from "./pages/Due/reducer";
-import overDueReducer from "./pages/OverDue/reducer";
+import paidReducer from "./containers/Paid/reducer";
+import dueReducer from "./containers/Due/reducer";
+import overDueReducer from "./containers/OverDue/reducer";
 import { combineReducers } from "redux";
 
 import { createStore, applyMiddleware } from "redux";

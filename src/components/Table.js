@@ -91,21 +91,175 @@ export const Table = ({
     return total;
   };
 
+  //   For setting teacher page total amounts..
   const setTeacherAmount = (rows) => {
+    //   For total Collected
     let totalCollected = rows.reduce(
       (a, c) => parseFloat(a) + currency(c.ttl_col).value,
       0
     );
-
     totalCollected = currency(totalCollected, {
       formatWithSymbol: true,
     }).format();
 
+    // For total Dispatched
+    let totalDispatched = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.ttl_disp).value,
+      0
+    );
+    totalDispatched = currency(totalDispatched, {
+      formatWithSymbol: true,
+    }).format();
+
+    // For OH Share
+    let totalOhShare = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.ttl_oh_shr).value,
+      0
+    );
+    totalOhShare = currency(totalOhShare, {
+      formatWithSymbol: true,
+    }).format();
+
+    // For partner Share
+    let totalPartnerShare = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.ttl_part_shr).value,
+      0
+    );
+    totalPartnerShare = currency(totalPartnerShare, {
+      formatWithSymbol: true,
+    }).format();
+
+    // For pending dispatch
+    let pendingDispatch = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.pen_disp).value,
+      0
+    );
+    pendingDispatch = currency(pendingDispatch, {
+      formatWithSymbol: true,
+    }).format();
+
+    // For Total GST
+    let totalGst = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.ttl_gst).value,
+      0
+    );
+    totalGst = currency(totalGst, {
+      formatWithSymbol: true,
+    }).format();
+
+    // For Transaction fees
+    let transactionFees = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.tran_fees).value,
+      0
+    );
+    transactionFees = currency(transactionFees, {
+      formatWithSymbol: true,
+    }).format();
+
+    // Setting Footers
     setFootes((prev) => {
-      const index = prev.findIndex((o) => o.selector === 'ttl_col');
-      if (index !== -1) {
-        prev[index].name = (
-          <span className="totalamount">{totalCollected}</span>
+      const index1 = prev.findIndex((o) => o.selector === 'ttl_col');
+      if (index1 !== -1) {
+        prev[index1].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Total Collected:{'  '} {totalCollected}
+          </span>
+        );
+      }
+
+      const index2 = prev.findIndex((o) => o.selector === 'ttl_disp');
+      if (index2 !== -1) {
+        prev[index2].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Total Dispatched:{'  '} {totalDispatched}
+          </span>
+        );
+      }
+
+      const index3 = prev.findIndex((o) => o.selector === 'ttl_oh_shr');
+      if (index3 !== -1) {
+        prev[index3].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Total OH Share:{'  '} {totalOhShare}
+          </span>
+        );
+      }
+
+      const index4 = prev.findIndex((o) => o.selector === 'ttl_part_shr');
+      if (index4 !== -1) {
+        prev[index4].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Total Ptnr. Share:{'  '} {totalPartnerShare}
+          </span>
+        );
+      }
+
+      const index5 = prev.findIndex((o) => o.selector === 'pen_disp');
+      if (index5 !== -1) {
+        prev[index5].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Pending Dispatch:{'  '} {pendingDispatch}
+          </span>
+        );
+      }
+
+      const index6 = prev.findIndex((o) => o.selector === 'ttl_gst');
+      if (index6 !== -1) {
+        prev[index6].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Total GST:{'  '} {totalGst}
+          </span>
+        );
+      }
+
+      const index7 = prev.findIndex((o) => o.selector === 'tran_fees');
+      if (index7 !== -1) {
+        prev[index7].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '-60px',
+            }}>
+            Transaction fees:{'  '} {transactionFees}
+          </span>
         );
       }
 

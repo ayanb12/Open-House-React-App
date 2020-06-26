@@ -36,6 +36,9 @@ export const Table = ({
   loading,
   tableColumns,
   tableFooters,
+  paginationValue = true,
+  overflowValue = false,
+  styleValue = {},
 }) => {
   const [columns, setColumns] = React.useState([]);
 
@@ -68,6 +71,9 @@ export const Table = ({
   }, []);
 
   const sumAmounts = (rows) => {
+    if (rows.length !== 10) {
+      return setTeacherAmount(rows);
+    }
     let total = rows.reduce(
       (a, c) => parseFloat(a) + currency(c.inv_amt).value,
       0
@@ -85,6 +91,30 @@ export const Table = ({
     return total;
   };
 
+  const setTeacherAmount = (rows) => {
+    let totalCollected = rows.reduce(
+      (a, c) => parseFloat(a) + currency(c.ttl_col).value,
+      0
+    );
+
+    totalCollected = currency(totalCollected, {
+      formatWithSymbol: true,
+    }).format();
+
+    setFootes((prev) => {
+      const index = prev.findIndex((o) => o.selector === 'ttl_col');
+      if (index !== -1) {
+        prev[index].name = (
+          <span className="totalamount">{totalCollected}</span>
+        );
+      }
+
+      return [...prev];
+    });
+
+    return totalCollected;
+  };
+
   return (
     <div className="table">
       <DataTable
@@ -98,7 +128,9 @@ export const Table = ({
         progressPending={loading}
         progressComponent={LoadingComponent}
         title={heading}
-        pagination={true}
+        pagination={paginationValue}
+        overflowY={overflowValue}
+        style={styleValue}
         fixedHeader={true}
         columns={columns}
         footers={footers}
@@ -106,6 +138,7 @@ export const Table = ({
         customStyles={tablestyles}
         allRowsPerPage={(allrows) => {
           sumAmounts(allrows);
+          console.log(allrows);
         }}
       />
       <Modal style={customModalStyles} isOpen={modalOpen}>
@@ -132,3 +165,10 @@ export const Table = ({
     </div>
   );
 };
+
+// overflowY={true}
+//         style={{
+//           height: '695px',
+//         }}
+//         pagination={false}
+//         allowOverflow={true}

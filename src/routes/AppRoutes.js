@@ -1,9 +1,9 @@
 import React from "react";
 import { Switch } from "react-router-dom";
 import Route from "./Route";
-import Paid from "../containers/Paid/Paid";
-import Due from "../containers/Due/Due";
-import OverDue from "../containers/OverDue/OverDue";
+import Paid from "../containers/Paid/index";
+import Due from "../containers/Due/index";
+import OverDue from "../containers/OverDue/index";
 import Teacher from "./../containers/Teacher/index";
 import Student from "../containers/Student/index";
 

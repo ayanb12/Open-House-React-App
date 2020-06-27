@@ -1,21 +1,22 @@
-import React, { memo } from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
-import { Cell } from './Cell';
-import { getProperty, getConditionalStyle } from './util';
+import React, { memo } from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
+import { Cell } from "./Cell";
+import { getProperty, getConditionalStyle } from "./util";
 
 const TableCellStyle = styled(Cell)`
-  font-size: ${props => props.theme.rows.fontSize};
+  font-size: ${(props) => props.theme.rows.fontSize};
   font-weight: 400;
+  margin-left: 45px;
 
   div:first-child {
-    white-space: ${props => (props.column.wrap ? 'normal' : 'nowrap')};
-    overflow: ${props => (props.column.allowOverflow ? 'visible' : 'hidden')};
+    white-space: ${(props) => (props.column.wrap ? "normal" : "nowrap")};
+    overflow: ${(props) => (props.column.allowOverflow ? "visible" : "hidden")};
     text-overflow: ellipsis;
   }
 
-  ${props => props.column.style};
-  ${props => props.extendedCellStyle};
+  ${(props) => props.column.style};
+  ${(props) => props.extendedCellStyle};
 `;
 
 const TableCell = memo(({ id, column, row }) => {
@@ -24,8 +25,14 @@ const TableCell = memo(({ id, column, row }) => {
   }
 
   // apply a tag that TableRow will use to stop event propagation when TableCell is clicked
-  const dataTag = column.ignoreRowClick || column.button ? null : '___react-data-table-allow-propagation___';
-  const extendedCellStyle = getConditionalStyle(row, column.conditionalCellStyles);
+  const dataTag =
+    column.ignoreRowClick || column.button
+      ? null
+      : "___react-data-table-allow-propagation___";
+  const extendedCellStyle = getConditionalStyle(
+    row,
+    column.conditionalCellStyles
+  );
 
   return (
     <TableCellStyle

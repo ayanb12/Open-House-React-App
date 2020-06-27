@@ -1,99 +1,107 @@
-import React from 'react';
-import { Table } from '../../components/Table';
-import { getAllTeacherData } from './actions';
-import { connect } from 'react-redux';
+import React from "react";
+import { Table } from "../../components/Table";
+import { getAllTeacherData } from "./actions";
+import { connect } from "react-redux";
 
 const colums = [
   {
-    id: 'name',
-    label: 'Name',
+    id: "name",
+    label: "Name",
   },
   {
-    id: 'no',
-    label: 'Number',
+    id: "no",
+    label: "Number",
   },
   {
-    id: 'sub',
-    label: 'Subject',
+    id: "sub",
+    label: "Subject",
   },
   {
-    id: 'stn',
-    label: 'Standard',
+    id: "stn",
+    label: "Standard",
   },
   {
-    id: 'ttl_col',
-    label: 'Total Collected',
+    id: "ttl_col",
+    label: "Total Collected",
   },
   {
-    id: 'ttl_oh_shr',
-    label: 'Total OH Share',
+    id: "ttl_oh_shr",
+    label: "Total OH Share",
   },
   {
-    id: 'ttl_part_shr',
-    label: 'Total Partner Share',
+    id: "ttl_part_shr",
+    label: "Total Partner Share",
   },
   {
-    id: 'ttl_disp',
-    label: 'Total Dispatched',
+    id: "ttl_disp",
+    label: "Total Dispatched",
   },
   {
-    id: 'pen_disp',
-    label: 'Pending Dispatch',
+    id: "pen_disp",
+    label: "Pending Dispatch",
   },
   {
-    id: 'ttl_gst',
-    label: 'Total GST',
+    id: "ttl_gst",
+    label: "Total GST",
   },
   {
-    id: 'tran_fees',
-    label: 'Transaction fees',
+    id: "tran_fees",
+    label: "Transaction fees",
+  },
+  {
+    id: "button",
+    label: "Invoice",
   },
 ];
 
 const footers = [
   {
-    id: 'name',
-    label: '',
+    id: "name",
+    label: "",
   },
   {
-    id: 'no',
-    label: '',
+    id: "no",
+    label: "",
   },
   {
-    id: 'sub',
-    label: '',
+    id: "sub",
+    label: "",
   },
   {
-    id: 'stn',
-    label: '',
+    id: "stn",
+    label: "",
   },
   {
-    id: 'ttl_col',
-    label: '$0',
+    id: "ttl_col",
+    label: "$0",
   },
   {
-    id: 'ttl_oh_shr',
-    label: '$0',
+    id: "ttl_oh_shr",
+    label: "$0",
   },
   {
-    id: 'ttl_part_shr',
-    label: '$0',
+    id: "ttl_part_shr",
+    label: "$0",
   },
   {
-    id: 'ttl_disp',
-    label: '$0',
+    id: "ttl_disp",
+    label: "$0",
   },
   {
-    id: 'pen_disp',
-    label: '$0',
+    id: "pen_disp",
+    label: "$0",
   },
   {
-    id: 'ttl_gst',
-    label: '$0',
+    id: "ttl_gst",
+    label: "$0",
   },
   {
-    id: 'tran_fees',
-    label: '$0',
+    id: "tran_fees",
+    label: "$0",
+  },
+  {
+    id: "button",
+    label: "",
   },
 ];
 
@@ -123,6 +131,7 @@ const Teacher = ({ getAllTeacherData, teacherData, loading }) => {
         pen_disp: item.pending_dispatch,
         ttl_gst: item.total_gst,
         tran_fees: item.transaction_fee,
+        button: <button>Invoice</button>,
       });
     });
 
@@ -135,12 +144,6 @@ const Teacher = ({ getAllTeacherData, teacherData, loading }) => {
       data={tableData}
       tableColumns={colums}
       tableFooters={footers}
-      paginationValue={false}
-      overflowValue={true}
-      styleValue={{
-        height: '695px',
-        marginBottom: '60px',
-      }}
     />
   );
 };

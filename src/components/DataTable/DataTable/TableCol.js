@@ -12,9 +12,11 @@ const TableColStyle = styled(Cell)`
 const ColumnSortable = styled.div`
   display: inline-flex;
   align-items: center;
+  text-align: center;
   height: 100%;
   line-height: 1;
   user-select: none;
+
   ${(props) =>
     props.sortActive
       ? props.theme.headCells.activeSortStyle

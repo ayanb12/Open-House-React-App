@@ -87,7 +87,7 @@ const footers = [
   },
   {
     id: "inv_month",
-    label: <strong style={{ fontSize: 16 }}>Total Amount: </strong>,
+    label: <button>Invoice</button>,
   },
   {
     id: "inv_amt",

@@ -36,7 +36,7 @@ export const Table = ({
   loading,
   tableColumns,
   tableFooters,
-  paginationValue = true,
+  // paginationValue = true,
   overflowValue = false,
   styleValue = {},
 }) => {
@@ -71,9 +71,9 @@ export const Table = ({
   }, []);
 
   const sumAmounts = (rows) => {
-    if (rows.length !== 10) {
-      return setTeacherAmount(rows);
-    }
+    // if (rows.length !== 10) {
+    setTeacherAmount(rows);
+    // }
     let total = rows.reduce(
       (a, c) => parseFloat(a) + currency(c.inv_amt).value,
       0
@@ -83,7 +83,7 @@ export const Table = ({
     setFootes((prev) => {
       const index = prev.findIndex((o) => o.selector === "inv_amt");
       if (index !== -1) {
-        prev[index].name = <span className="totalamount">{total}</span>;
+        prev[index].name = <span className="totalamount"> {total}</span>;
       }
 
       return [...prev];
@@ -286,11 +286,12 @@ export const Table = ({
           setModalOpen(true);
           setRow(row);
         }}
+        button={true}
         progressPending={loading}
         progressComponent={LoadingComponent}
         title={heading}
         responsive={true}
-        pagination={paginationValue}
+        pagination={true}
         overflowY={overflowValue}
         style={styleValue}
         fixedHeader={true}

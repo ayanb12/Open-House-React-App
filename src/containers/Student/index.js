@@ -1,7 +1,19 @@
 import React from "react";
+import Modal from "react-modal";
 import { Table } from "../../components/Table";
 import { getAllStudentData } from "./actions";
 import { connect } from "react-redux";
+
+const customModalStyles = {
+  content: {
+    top: "50%",
+    left: "50%",
+    right: "auto",
+    bottom: "auto",
+    marginRight: "-50%",
+    transform: "translate(-50%, -50%)",
+  },
+};
 
 const colums = [
   {
@@ -46,6 +58,57 @@ const colums = [
   },
   {
     id: "tran_fees",
+    label: "Transaction fees",
+  },
+  {
+    id: "button",
+    label: "Check Invoice",
+  },
+];
+
+const colums5 = [
+  {
+    id: "name",
+    label: "Name",
+  },
+  {
+    id: "number",
+    label: "Number",
+  },
+  {
+    id: "subject",
+    label: "Subject",
+  },
+  {
+    id: "standard",
+    label: "Standard",
+  },
+  {
+    id: "total_revenue",
+    label: "Total Collected",
+  },
+  {
+    id: "oh_revenue",
+    label: "Total OH Share",
+  },
+  {
+    id: "partner_share",
+    label: "Total Partner Share",
+  },
+  {
+    id: "total_dispatch",
+    label: "Total Dispatched",
+  },
+  {
+    id: "pending_dispatch",
+    label: "Pending Dispatch",
+  },
+  {
+    id: "total_gst",
+    label: "Total GST",
+  },
+  {
+    id: "transaction_fee",
     label: "Transaction fees",
   },
 ];
@@ -95,10 +158,18 @@ const footers = [
     id: "tran_fees",
     label: "$0",
   },
+  {
+    id: "button",
+    label: "",
+  },
 ];
 
 const Student = ({ getAllStudentData, studentData, loading }) => {
   const [tableData, setTableData] = React.useState([]);
+  const [modalOpen2, setModalOpen2] = React.useState(false);
+  const [columns2, setColumns2] = React.useState([]);
+  const [Row2, setRow2] = React.useState({});
+
   React.useEffect(() => {
     getAllStudentData();
   }, []);
@@ -107,6 +178,18 @@ const Student = ({ getAllStudentData, studentData, loading }) => {
     let data = setFields(studentData);
     setTableData(data);
   }, [studentData]);
+
+  React.useEffect(() => {
+    setColumns2((prev) => {
+      prev = colums5.map((o) => ({
+        name: o.label,
+        selector: o.id,
+        sortable: true,
+      }));
+
+      return [...prev];
+    });
+  }, []);
 
   const setFields = (studentData) => {
     const temp = [];
@@ -123,6 +206,17 @@ const Student = ({ getAllStudentData, studentData, loading }) => {
         pen_disp: item.pending_dispatch,
         ttl_gst: item.total_gst,
         tran_fees: item.transaction_fee,
+        button: (
+          <button
+            onClick={() => {
+              console.log(item);
+              setModalOpen2(true);
+              setRow2(item);
+            }}
+          >
+            Details
+          </button>
+        ),
       });
     });
 
@@ -130,18 +224,38 @@ const Student = ({ getAllStudentData, studentData, loading }) => {
   };
 
   return (
-    <Table
-      loading={loading}
-      data={tableData}
-      tableColumns={colums}
-      tableFooters={footers}
-      paginationValue={false}
-      overflowValue={true}
-      styleValue={{
-        height: "695px",
-        marginBottom: "60px",
-      }}
-    />
+    <>
+      <Table
+        loading={loading}
+        data={tableData}
+        tableColumns={colums}
+        tableFooters={footers}
+        rowClickShow={false}
+      />
+
+      <Modal style={customModalStyles} isOpen={modalOpen2}>
+        <div className="info-container">
+          <span
+            className="close"
+            onClick={() => {
+              setModalOpen2(false);
+              setRow2({});
+            }}
+          >
+            x
+          </span>
+          {columns2.map((item, i) => (
+            <div key={"info-" + i}>
+              <label>{item.name}</label>
+              {Row2[item.selector]}
+            </div>
+          ))}
+          <div>
+            <button>Invoice</button>
+          </div>
+        </div>
+      </Modal>
+    </>
   );
 };
 

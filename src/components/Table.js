@@ -1,27 +1,27 @@
-import React from 'react';
-import Modal from 'react-modal';
-import currency from 'currency.js';
-import DataTable from './DataTable';
+import React from "react";
+import Modal from "react-modal";
+import currency from "currency.js";
+import DataTable from "./DataTable";
 
-import loaderImg from './../assets/loader-2.gif';
+import loaderImg from "./../assets/loader-2.gif";
 
 const tablestyles = {
   headCells: {
     style: {
-      backgroundColor: '#F15D34',
-      color: '#ffffff',
+      backgroundColor: "#F15D34",
+      color: "#ffffff",
     },
   },
 };
 
 const customModalStyles = {
   content: {
-    top: '50%',
-    left: '50%',
-    right: 'auto',
-    bottom: 'auto',
-    marginRight: '-50%',
-    transform: 'translate(-50%, -50%)',
+    top: "50%",
+    left: "50%",
+    right: "auto",
+    bottom: "auto",
+    marginRight: "-50%",
+    transform: "translate(-50%, -50%)",
   },
 };
 
@@ -32,7 +32,7 @@ const LoadingComponent = (
 );
 export const Table = ({
   data,
-  heading = '',
+  heading = "",
   loading,
   tableColumns,
   tableFooters,
@@ -81,17 +81,18 @@ export const Table = ({
     total = currency(total, { formatWithSymbol: true }).format();
 
     setFootes((prev) => {
-      const index = prev.findIndex((o) => o.selector === 'inv_amt');
+      const index = prev.findIndex((o) => o.selector === "inv_amt");
       if (index !== -1) {
         prev[index].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '42px',
-            }}>
-            {' '}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "42px",
+            }}
+          >
+            {" "}
             {total}
           </span>
         );
@@ -169,107 +170,114 @@ export const Table = ({
 
     // Setting Footers
     setFootes((prev) => {
-      const index1 = prev.findIndex((o) => o.selector === 'ttl_col');
+      const index1 = prev.findIndex((o) => o.selector === "ttl_col");
       if (index1 !== -1) {
         prev[index1].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Total Collected:{'  '} {totalCollected}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Total Collected:{"  "} {totalCollected}
           </span>
         );
       }
 
-      const index2 = prev.findIndex((o) => o.selector === 'ttl_disp');
+      const index2 = prev.findIndex((o) => o.selector === "ttl_disp");
       if (index2 !== -1) {
         prev[index2].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Total Dispatched:{'  '} {totalDispatched}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Total Dispatched:{"  "} {totalDispatched}
           </span>
         );
       }
 
-      const index3 = prev.findIndex((o) => o.selector === 'ttl_oh_shr');
+      const index3 = prev.findIndex((o) => o.selector === "ttl_oh_shr");
       if (index3 !== -1) {
         prev[index3].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Total OH Share:{'  '} {totalOhShare}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Total OH Share:{"  "} {totalOhShare}
           </span>
         );
       }
 
-      const index4 = prev.findIndex((o) => o.selector === 'ttl_part_shr');
+      const index4 = prev.findIndex((o) => o.selector === "ttl_part_shr");
       if (index4 !== -1) {
         prev[index4].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Total Ptnr. Share:{'  '} {totalPartnerShare}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Total Ptnr. Share:{"  "} {totalPartnerShare}
           </span>
         );
       }
 
-      const index5 = prev.findIndex((o) => o.selector === 'pen_disp');
+      const index5 = prev.findIndex((o) => o.selector === "pen_disp");
       if (index5 !== -1) {
         prev[index5].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Pending Dispatch:{'  '} {pendingDispatch}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Pending Dispatch:{"  "} {pendingDispatch}
           </span>
         );
       }
 
-      const index6 = prev.findIndex((o) => o.selector === 'ttl_gst');
+      const index6 = prev.findIndex((o) => o.selector === "ttl_gst");
       if (index6 !== -1) {
         prev[index6].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Total GST:{'  '} {totalGst}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Total GST:{"  "} {totalGst}
           </span>
         );
       }
 
-      const index7 = prev.findIndex((o) => o.selector === 'tran_fees');
+      const index7 = prev.findIndex((o) => o.selector === "tran_fees");
       if (index7 !== -1) {
         prev[index7].name = (
           <span
             className="totalamount"
             style={{
-              fontWeight: 'bold',
-              fontSize: '15.6px',
-              marginLeft: '-20px',
-            }}>
-            Transaction fees:{'  '} {transactionFees}
+              fontWeight: "bold",
+              fontSize: "15.6px",
+              marginLeft: "-20px",
+            }}
+          >
+            Transaction fees:{"  "} {transactionFees}
           </span>
         );
       }
@@ -317,18 +325,19 @@ export const Table = ({
             onClick={() => {
               setModalOpen(false);
               setRow({});
-            }}>
+            }}
+          >
             x
           </span>
           {columns.map((item, i) => (
-            <div key={'info-' + i}>
+            <div key={"info-" + i}>
               <label>{item.name}</label>
               {Row[item.selector]}
             </div>
           ))}
-          <>
+          <div>
             <button>Invoice</button>
-          </>
+          </div>
         </div>
       </Modal>
     </div>

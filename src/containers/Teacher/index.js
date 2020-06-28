@@ -62,7 +62,7 @@ const colums = [
   },
   {
     id: "button",
-    label: "Invoice",
+    label: "Check Invoice",
   },
 ];
 

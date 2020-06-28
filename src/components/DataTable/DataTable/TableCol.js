@@ -1,12 +1,12 @@
-import React, { memo, useRef, useEffect } from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
-import { Cell } from "./Cell";
-import { useTableContext } from "./DataTableContext";
-import NativeSortIcon from "../icons/NativeSortIcon";
+import React, { memo, useRef, useEffect } from 'react';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { Cell } from './Cell';
+import { useTableContext } from './DataTableContext';
+import NativeSortIcon from '../icons/NativeSortIcon';
 
 const TableColStyle = styled(Cell)`
-  ${(props) => props.column.button && "text-align: center"};
+  ${(props) => props.column.button && 'text-align: center'};
 `;
 
 const ColumnSortable = styled.div`
@@ -25,7 +25,7 @@ const ColumnSortable = styled.div`
   span.__rdt_custom_sort_icon__ {
     i,
     svg {
-      ${(props) => (props.sortActive ? "opacity: 1" : "opacity: 0")};
+      ${(props) => (props.sortActive ? 'opacity: 1' : 'opacity: 0')};
       color: inherit;
       font-size: 18px !important;
       height: 18px !important;
@@ -43,18 +43,19 @@ const ColumnSortable = styled.div`
   }
 
   &:hover {
-    ${({ column }) => column.sortable && "cursor: pointer"};
+    ${({ column }) => column.sortable && 'cursor: pointer'};
     ${({ column, theme }) => column.sortable && theme.headCells.activeStyle};
 
     span,
     span.__rdt_custom_sort_icon__ * {
       ${({ sortActive, column }) =>
-        !sortActive && column.sortable && "opacity: 1"};
+        !sortActive && column.sortable && 'opacity: 1'};
     }
   }
 `;
 
 const TableCol = ({ column, sortIcon, filter }) => {
+  console.log(filter, column);
   const {
     dispatch,
     pagination,
@@ -76,11 +77,11 @@ const TableCol = ({ column, sortIcon, filter }) => {
       // change sort direction only if sortColumn (currently selected column) is === the newly clicked column
       // otherwise, retain sort direction if the column is switched
       if (sortColumn === column.selector) {
-        direction = sortDirection === "asc" ? "desc" : "asc";
+        direction = sortDirection === 'asc' ? 'desc' : 'asc';
       }
 
       dispatch({
-        type: "SORT_CHANGE",
+        type: 'SORT_CHANGE',
         sortDirection: direction,
         sortColumn: column.selector,
         sortServer,
@@ -94,10 +95,10 @@ const TableCol = ({ column, sortIcon, filter }) => {
   };
 
   const handleFilterChange = (e) => {
-    console.log("val", e);
+    console.log('val', e);
 
     dispatch({
-      type: "FILTER_CHANGE",
+      type: 'FILTER_CHANGE',
       filterColumn: column.selector,
       filterValue: e.toLowerCase(),
       selectedColumn: column,
@@ -107,7 +108,7 @@ const TableCol = ({ column, sortIcon, filter }) => {
   };
 
   const handleKeyPress = (event) => {
-    if (event.key === "Enter") {
+    if (event.key === 'Enter') {
       handleSortChange();
     }
   };
@@ -121,7 +122,7 @@ const TableCol = ({ column, sortIcon, filter }) => {
   );
 
   const renderCustomSortIcon = () => (
-    <span className={[sortDirection, "__rdt_custom_sort_icon__"].join(" ")}>
+    <span className={[sortDirection, '__rdt_custom_sort_icon__'].join(' ')}>
       {sortIcon}
     </span>
   );
@@ -136,8 +137,7 @@ const TableCol = ({ column, sortIcon, filter }) => {
     <TableColStyle
       className="rdt_TableCol"
       column={column} // required by Cell.js
-      head
-    >
+      head>
       {column.name && (
         <ColumnSortable
           id={`column-${column.selector}`}
@@ -148,12 +148,19 @@ const TableCol = ({ column, sortIcon, filter }) => {
           onClick={filter ? null : handleSortChange}
           onKeyPress={!filter ? handleKeyPress : null}
           sortActive={sortActive}
-          column={column}
-        >
+          column={column}>
           {!filter && customSortIconRight && renderCustomSortIcon()}
           {!filter && nativeSortIconRight && renderNativeSortIcon(sortActive)}
-          <div style={{ display: "flex" }}>
-            {filter ? (
+          <div style={{ display: 'flex' }}>
+            {filter &&
+            column.selector !== 'ttl_col' &&
+            column.selector !== 'ttl_oh_shr' &&
+            column.selector !== 'ttl_part_shr' &&
+            column.selector !== 'ttl_disp' &&
+            column.selector !== 'pen_disp' &&
+            column.selector !== 'ttl_gst' &&
+            column.selector !== 'tran_fees' &&
+            column.selector !== 'button' ? (
               <>
                 <input
                   type="text"
@@ -161,16 +168,15 @@ const TableCol = ({ column, sortIcon, filter }) => {
                   id={column.selector}
                   placeholder={`Filter by ${column.name}`}
                   onKeyPress={(e) => handleFilterChange(e.target.value)}
-                  style={{ flex: 5 }}
+                  style={{ width: '105px', marginLeft: '-10px' }}
                 />
                 <button
                   title="clear filter"
-                  style={{ flex: 1 }}
+                  style={{ width: '20px' }}
                   onClick={() => {
-                    document.getElementById(column.selector).value = "";
-                    handleFilterChange("");
-                  }}
-                >
+                    document.getElementById(column.selector).value = '';
+                    handleFilterChange('');
+                  }}>
                   X
                 </button>
               </>

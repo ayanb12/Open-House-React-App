@@ -87,7 +87,11 @@ const footers = [
   },
   {
     id: 'inv_month',
-    label: <strong style={{ fontSize: 16 }}>Total Amount: </strong>,
+    label: (
+      <strong style={{ fontSize: 16, marginLeft: '-40px' }}>
+        Total Amount:{' '}
+      </strong>
+    ),
   },
   {
     id: 'inv_amt',

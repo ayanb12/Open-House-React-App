@@ -1,7 +1,7 @@
-import React from "react";
-import { connect } from "react-redux";
-import { getAllOverDueData } from "./actions";
-import { Table } from "../../components/Table";
+import React from 'react';
+import { connect } from 'react-redux';
+import { getAllOverDueData } from './actions';
+import { Table } from '../../components/Table';
 /* 
 Student Name
 Student Number
@@ -18,95 +18,99 @@ Late Fee Amount
 
 const colums = [
   {
-    id: "std_name",
-    label: "Std name",
+    id: 'std_name',
+    label: 'Std name',
   },
   {
-    id: "std_no",
-    label: "Std no.",
+    id: 'std_no',
+    label: 'Std no.',
   },
   {
-    id: "std_class",
-    label: "Std class",
+    id: 'std_class',
+    label: 'Std class',
   },
   {
-    id: "std_sub",
-    label: "Std sub",
+    id: 'std_sub',
+    label: 'Std sub',
   },
   {
-    id: "std_bat_nam",
-    label: "Std batch name",
+    id: 'std_bat_nam',
+    label: 'Std batch name',
   },
   {
-    id: "std_teacher",
-    label: "teacher name",
+    id: 'std_teacher',
+    label: 'teacher name',
   },
   {
-    id: "inv_no",
-    label: "Inv. no.",
+    id: 'inv_no',
+    label: 'Inv. no.',
   },
   {
-    id: "inv_month",
-    label: "Inv. Month",
+    id: 'inv_month',
+    label: 'Inv. Month',
   },
   {
-    id: "inv_amt",
-    label: "Inv. Amount",
+    id: 'inv_amt',
+    label: 'Inv. Amount',
   },
   {
-    id: "overdue_days",
-    label: "Overdue days",
+    id: 'overdue_days',
+    label: 'Overdue days',
   },
   {
-    id: "late_fee",
-    label: "Late Fee Amount",
+    id: 'late_fee',
+    label: 'Late Fee Amount',
   },
 ];
 
 const footers = [
   {
-    id: "std_name",
-    label: "",
+    id: 'std_name',
+    label: '',
   },
   {
-    id: "std_no",
-    label: "",
+    id: 'std_no',
+    label: '',
   },
   {
-    id: "std_class",
-    label: "",
+    id: 'std_class',
+    label: '',
   },
   {
-    id: "std_sub",
-    label: "",
+    id: 'std_sub',
+    label: '',
   },
   {
-    id: "std_bat_nam",
-    label: "",
+    id: 'std_bat_nam',
+    label: '',
   },
   {
-    id: "std_teacher",
-    label: "",
+    id: 'std_teacher',
+    label: '',
   },
   {
-    id: "inv_no",
-    label: "",
+    id: 'inv_no',
+    label: '',
   },
   {
-    id: "inv_month",
-    label: <strong style={{ fontSize: 16 }}>Total Amount: </strong>,
+    id: 'inv_month',
+    label: (
+      <strong style={{ fontSize: 16, marginLeft: '-40px' }}>
+        Total Amount:{' '}
+      </strong>
+    ),
   },
   {
-    id: "inv_amt",
-    label: "$0",
+    id: 'inv_amt',
+    label: '$0',
   },
   {
-    id: "overdue_days",
-    label: "",
+    id: 'overdue_days',
+    label: '',
   },
   {
-    id: "late_fee",
-    label: "",
+    id: 'late_fee',
+    label: '',
   },
 ];
 

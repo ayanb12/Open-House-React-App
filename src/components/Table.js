@@ -36,7 +36,7 @@ export const Table = ({
   loading,
   tableColumns,
   tableFooters,
-  // paginationValue = true,
+  rowClickShow = true,
   overflowValue = false,
   styleValue = {},
 }) => {
@@ -282,11 +282,13 @@ export const Table = ({
         pointerOnHover
         selectableRowsVisibleOnly={true}
         onRowClicked={(row) => {
-          console.log(row);
-          setModalOpen(true);
-          setRow(row);
+          if (rowClickShow) {
+            console.log(row);
+            setModalOpen(true);
+            setRow(row);
+          }
         }}
-        button={true}
+        // button={true}
         progressPending={loading}
         progressComponent={LoadingComponent}
         title={heading}

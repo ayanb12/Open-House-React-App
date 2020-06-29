@@ -239,6 +239,7 @@ const Teacher = ({ getAllTeacherData, teacherData, loading }) => {
         tableColumns={colums}
         tableFooters={footers}
         rowClickShow={false}
+        totalTeacher={teacherData.length}
       />
 
       <Modal style={customModalStyles} isOpen={modalOpen2}>

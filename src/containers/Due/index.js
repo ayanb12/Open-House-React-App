@@ -99,10 +99,11 @@ const footers = [
   },
 ];
 
-const Due = ({ getAllDueData, dueData, loading }) => {
+const Due = ({ getAllDueData, dueData, loading, match }) => {
   const [tableData, setTableData] = React.useState([]);
   React.useEffect(() => {
     getAllDueData();
+    console.log(match);
   }, []);
 
   React.useEffect(() => {

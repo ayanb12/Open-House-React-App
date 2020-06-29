@@ -55,7 +55,6 @@ const ColumnSortable = styled.div`
 `;
 
 const TableCol = ({ column, sortIcon, filter }) => {
-  console.log(filter, column);
   const {
     dispatch,
     pagination,

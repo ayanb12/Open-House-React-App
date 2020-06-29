@@ -1,9 +1,12 @@
 import React from 'react';
 import Modal from 'react-modal';
+import { browserHistory } from 'react-router';
+import { Link, Redirect } from 'react-router-dom';
 import currency from 'currency.js';
 import DataTable from './DataTable';
 
 import loaderImg from './../assets/loader-2.gif';
+import { getAllDueData } from './../containers/Due/actions';
 
 const tablestyles = {
   headCells: {
@@ -39,12 +42,18 @@ export const Table = ({
   rowClickShow = true,
   overflowValue = false,
   styleValue = {},
+  totalTeacher,
 }) => {
   const [columns, setColumns] = React.useState([]);
 
   const [footers, setFootes] = React.useState([]);
   const [modalOpen, setModalOpen] = React.useState(false);
+  const [detailsModal, setDetailsModal] = React.useState(false);
   const [Row, setRow] = React.useState({});
+
+  React.useEffect(() => {
+    console.log(window.location.pathname);
+  }, [window.location.pathname]);
 
   React.useEffect(() => {
     setColumns((prev) => {
@@ -168,7 +177,23 @@ export const Table = ({
     }).format();
 
     // Setting Footers
+
     setFootes((prev) => {
+      const index0 = prev.findIndex((o) => o.selector === 'name');
+      if (index0 !== -1) {
+        prev[index0].name = (
+          <span
+            className="totalamount"
+            style={{
+              fontWeight: 'bold',
+              fontSize: '15.6px',
+              marginLeft: '20px',
+            }}>
+            All total names:{'  '} {totalTeacher}
+          </span>
+        );
+      }
+
       const index1 = prev.findIndex((o) => o.selector === 'ttl_col');
       if (index1 !== -1) {
         prev[index1].name = (
@@ -280,6 +305,10 @@ export const Table = ({
     return totalCollected;
   };
 
+  //   const redirectClick = () => {
+  //     window.location.pathname = '/due';
+  //   };
+
   return (
     <div className="table">
       <DataTable
@@ -289,6 +318,9 @@ export const Table = ({
           if (rowClickShow) {
             console.log(row);
             setModalOpen(true);
+            setRow(row);
+          } else {
+            setDetailsModal(true);
             setRow(row);
           }
         }}
@@ -307,7 +339,6 @@ export const Table = ({
         customStyles={tablestyles}
         allRowsPerPage={(allrows) => {
           sumAmounts(allrows);
-          console.log(allrows);
         }}
       />
       <Modal style={customModalStyles} isOpen={modalOpen}>
@@ -331,10 +362,87 @@ export const Table = ({
           </div>
         </div>
       </Modal>
+
+      <Modal style={customModalStyles} isOpen={detailsModal}>
+        <div className="info-container">
+          <span
+            className="close"
+            style={{ marginTop: '-20px' }}
+            onClick={() => {
+              setDetailsModal(false);
+            }}>
+            x
+          </span>
+          <p style={{ padding: '1.2rem' }}>
+            What do you want to see for {'  '}
+            <span style={{ fontWeight: 'bold' }}>{Row['name']}</span>
+            {'  '}?
+          </p>{' '}
+          <Link
+            to="/"
+            onClick={() => (window.location.pathname = '/')}
+            style={{
+              display: 'block',
+              padding: '0.5rem 1rem',
+              backgroundColor: '#ff6961',
+              color: 'white',
+              cursor: 'pointer',
+              border: '0',
+              borderRadius: '4px',
+              boxShadow: '0 8px 6px -6px black',
+              width: '20%',
+              textAlign: 'center',
+              margin: '0 auto',
+              marginBottom: '18px',
+              textDecoration: 'none',
+            }}>
+            Paid
+          </Link>
+          <Link
+            to="/due"
+            onClick={() => (window.location.pathname = '/due')}
+            style={{
+              display: 'block',
+              padding: '0.5rem 1rem',
+              backgroundColor: '#ff6961',
+              color: 'white',
+              cursor: 'pointer',
+              border: '0',
+              borderRadius: '4px',
+              boxShadow: '0 8px 6px -6px black',
+              width: '20%',
+              textAlign: 'center',
+              margin: '0 auto',
+              marginBottom: '18px',
+              textDecoration: 'none',
+            }}>
+            Due
+          </Link>
+          <Link
+            to="/over-due"
+            onClick={() => (window.location.pathname = '/over-due')}
+            style={{
+              display: 'block',
+              padding: '0.5rem 1rem',
+              backgroundColor: '#ff6961',
+              color: 'white',
+              cursor: 'pointer',
+              border: '0',
+              borderRadius: '4px',
+              boxShadow: '0 8px 6px -6px black',
+              width: '20%',
+              textAlign: 'center',
+              margin: '0 auto',
+              textDecoration: 'none',
+            }}>
+            OverDue
+          </Link>
+        </div>
+      </Modal>
     </div>
   );
 };
-
+// browserHistory.push("/path");
 // overflowY={true}
 //         style={{
 //           height: '695px',

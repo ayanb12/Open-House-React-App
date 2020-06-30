@@ -1,35 +1,50 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React from "react";
-import { useLocation } from "react-router-dom";
-import logout from "../../logout.svg";
+import React from 'react';
+import { useLocation, Link } from 'react-router-dom';
+import './Nav.css';
+import logout from '../../logout.svg';
 const navs = [
   {
-    path: "/",
-    label: "Paid",
+    path: '/',
+    label: 'Paid',
   },
   {
-    path: "/due",
-    label: "Due",
+    path: '/due',
+    label: 'Due',
   },
   {
-    path: "/over-due",
-    label: "OverDue",
+    path: '/over-due',
+    label: 'OverDue',
   },
   {
-    path: "/teacher",
-    label: "Teacher",
+    path: '/teacher',
+    label: 'Teacher',
   },
   {
-    path: "/student",
-    label: "Student",
+    path: '/student',
+    label: 'Student',
   },
   {
-    path: "#",
-    label: "Dispatch",
+    path: '#',
+    label: 'Dispatch',
   },
   {
-    path: "#",
-    label: "Configs",
+    path: '/configs',
+    el: (
+      <>
+        <div class="dropdown">
+          <button class="dropbtn">
+            Configs
+            <i class="fa fa-caret-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="/configs/latefee">Late Fee</a>
+            <a href="/configs/prorata">Pro Rata</a>
+            <a href="/configs/overridefee">Over ride Fee</a>
+          </div>
+        </div>{' '}
+      </>
+    ),
   },
   {
     el: <img alt="logout" src={logout} />,
@@ -42,8 +57,7 @@ export const Nav = () => {
         {navs.map((item, i) => (
           <li
             key={`nave-${i}`}
-            className={window.location.pathname === item.path ? "active" : ""}
-          >
+            className={window.location.pathname === item.path ? 'active' : ''}>
             {item.el ? item.el : <a href={item.path}>{item.label}</a>}
           </li>
         ))}

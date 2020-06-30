@@ -1,38 +1,162 @@
 .App {
-  text-align: center;
+	text-align: center;
 }
 
 .App-logo {
-  height: 40vmin;
-  pointer-events: none;
+	height: 40vmin;
+	pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+	.App-logo {
+		animation: App-logo-spin infinite 20s linear;
+	}
 }
 
 .App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+	background-color: #282c34;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-size: calc(10px + 2vmin);
+	color: white;
 }
 
 .App-link {
-  color: #61dafb;
+	color: #61dafb;
 }
 
 @keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+
+
+
+
+
+.icon {
+	display: block;
+	height: 20px;
+	width: 20px;
+	position: relative;
+	cursor: pointer;
+	margin: 0 auto;
+	bottom: -245px;
+	font-size: 60px;
+	color: #ff6961;
+}
+
+
+
+.icon:hover .tooltip {
+	display: block;
+}
+
+.icon__danger:hover svg {
+	fill: #D30423;
+}
+
+.icon__src:hover svg {
+	fill: #0641AD;
+}
+
+.icon__cow:hover svg {
+	fill: #BC6C62;
+}
+
+.tooltip {
+	padding: 10px;
+	position: absolute;
+	width: auto;
+	white-space: nowrap;
+	word-wrap: no-wrap;
+	box-shadow: 1px 1px 20px #aaa;
+	border-radius: 5px;
+	background-color: #fff;
+	top: 65px;
+	left: 110%;
+	transform: translate(-50%);
+	transform-style: preserve-3d;
+	z-index: 200;
+	font-size: 14px;
+	display: none;
+}
+
+.tooltip:after {
+	content: "";
+	position: absolute;
+	display: block;
+	width: 10px;
+	height: 10px;
+	transform-origin: 50% 50%;
+	transform: rotate(45deg) translateX(-50%);
+	background-color: #fff;
+	left: 50%;
+	top: -1px;
+	z-index: 400;
+}
+
+.tooltip:before {
+	content: "";
+	display: block;
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	transform-origin: 50% 50%;
+	transform: rotate(45deg) translateX(-50%) translateZ(-1px);
+	background-color: #fff;
+	left: 50%;
+	top: 0px;
+	z-index: -1;
+	box-shadow: -1px -1px 20px #aaa;
+}
+
+.tooltip__dang {
+	color: #e77755;
+	box-shadow: 1px 1px 20px rgba(211, 4, 35, 0.3);
+}
+
+.tooltip__src {
+	color: #0641AD;
+	box-shadow: 1px 1px 20px rgba(6, 65, 173, 0.3);
+	top: -50px;
+}
+
+.tooltip__src:after {
+	top: auto;
+	bottom: -8px;
+}
+
+.tooltip__src:before {
+	top: auto;
+	bottom: -8px;
+}
+
+.tooltip__cow {
+	color: #BC6C62;
+	box-shadow: 1px 1px 20px rgba(188, 108, 98, 0.3);
+}
+
+
+/* React date picker */
+.react-datepicker__input-container input {
+	display: block;
+	width: 80%;
+	padding: 8px;
+	margin: 10px auto;
+	border: 2px solid #435ada;
+	border-radius: 5px;
+	color: #5369e7;
+	font-weight: bold;
+	font-size: 16px;
+	text-align: center;
 }

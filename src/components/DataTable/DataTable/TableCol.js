@@ -159,7 +159,8 @@ const TableCol = ({ column, sortIcon, filter }) => {
             column.selector !== 'pen_disp' &&
             column.selector !== 'ttl_gst' &&
             column.selector !== 'tran_fees' &&
-            column.selector !== 'button' ? (
+            column.selector !== 'button' &&
+            column.selector !== 'action' ? (
               <>
                 <input
                   type="text"

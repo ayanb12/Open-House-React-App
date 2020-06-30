@@ -35,7 +35,9 @@ const navs = [
         <div class="dropdown">
           <button class="dropbtn">
             Configs
-            <i class="fa fa-caret-down"></i>
+            <i
+              style={{ display: 'block', marginLeft: '10px' }}
+              class="fa fa-caret-down"></i>
           </button>
           <div class="dropdown-content">
             <a href="/configs/latefee">Late Fee</a>

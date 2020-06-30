@@ -305,10 +305,6 @@ export const Table = ({
     return totalCollected;
   };
 
-  //   const redirectClick = () => {
-  //     window.location.pathname = '/due';
-  //   };
-
   return (
     <div className="table">
       <DataTable

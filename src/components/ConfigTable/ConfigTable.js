@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import DataTable from '../DataTable';
 import loaderImg from './../../assets/loader-2.gif';
-import DatePicker from 'react-datepicker';
+// import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Modal from 'react-modal';
-import moment from 'moment';
+// import moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
 
 const columns = [
@@ -92,15 +92,15 @@ const LoadingComponent = (
   </div>
 );
 
-const ConfigTable = () => {
+const ConfigTable = ({ showAddButton = true }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [tempId, setTempId] = useState('');
   const [formData, setFormData] = useState({
-    start: moment().format('M-DD-YYYY'),
-    end: moment().format('M-DD-YYYY'),
+    start: 1,
+    end: 1,
     mode: '',
-    val: '',
+    val: 0,
   });
   const [dataArr, setDataArr] = useState([
     {
@@ -108,7 +108,7 @@ const ConfigTable = () => {
       start: 'Conan the Barbarian',
       end: '1982',
       mode: 'yes',
-      val: '100',
+      val: 0,
       action: (
         <>
           {' '}
@@ -118,7 +118,6 @@ const ConfigTable = () => {
               backgroundColor: '#ff6961',
               color: 'white',
               cursor: 'pointer',
-              border: '0',
               borderRadius: '4px',
               boxShadow: '0 8px 6px -6px black',
               marginRight: '10px',
@@ -132,7 +131,6 @@ const ConfigTable = () => {
               backgroundColor: '#ff6961',
               color: 'white',
               cursor: 'pointer',
-              border: '0',
               borderRadius: '4px',
               boxShadow: '0 8px 6px -6px black',
               marginRight: '10px',
@@ -149,12 +147,12 @@ const ConfigTable = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-  const handleStartChange = (date) => {
-    setFormData({ ...formData, start: moment(date).format('M-DD-YYYY') });
-  };
-  const handleEndChange = (date) => {
-    setFormData({ ...formData, end: moment(date).format('M-DD-YYYY') });
-  };
+  //   const handleStartChange = (date) => {
+  //     setFormData({ ...formData, start: moment(date).format('M-DD-YYYY') });
+  //   };
+  //   const handleEndChange = (date) => {
+  //     setFormData({ ...formData, end: moment(date).format('M-DD-YYYY') });
+  //   };
 
   const editClick = (id) => {
     setTempId(id);
@@ -190,7 +188,6 @@ const ConfigTable = () => {
                 backgroundColor: '#ff6961',
                 color: 'white',
                 cursor: 'pointer',
-                border: '0',
                 borderRadius: '4px',
                 boxShadow: '0 8px 6px -6px black',
                 marginRight: '10px',
@@ -205,7 +202,6 @@ const ConfigTable = () => {
                 backgroundColor: '#ff6961',
                 color: 'white',
                 cursor: 'pointer',
-                border: '0',
                 borderRadius: '4px',
                 boxShadow: '0 8px 6px -6px black',
                 marginRight: '10px',
@@ -224,10 +220,10 @@ const ConfigTable = () => {
 
     setModalOpen(false);
     setFormData({
-      start: moment().format('M-DD-YYYY'),
-      end: moment().format('M-DD-YYYY'),
+      start: 1,
+      end: 1,
       mode: '',
-      val: '',
+      val: 0,
     });
   };
 
@@ -253,7 +249,6 @@ const ConfigTable = () => {
                   backgroundColor: '#ff6961',
                   color: 'white',
                   cursor: 'pointer',
-                  border: '0',
                   borderRadius: '4px',
                   boxShadow: '0 8px 6px -6px black',
                   marginRight: '10px',
@@ -268,7 +263,6 @@ const ConfigTable = () => {
                   backgroundColor: '#ff6961',
                   color: 'white',
                   cursor: 'pointer',
-                  border: '0',
                   borderRadius: '4px',
                   boxShadow: '0 8px 6px -6px black',
                   marginRight: '10px',
@@ -290,10 +284,10 @@ const ConfigTable = () => {
 
     setEditModalOpen(false);
     setFormData({
-      start: moment().format('M-DD-YYYY'),
-      end: moment().format('M-DD-YYYY'),
+      start: 1,
+      end: 1,
       mode: '',
-      val: '',
+      val: 0,
     });
   };
 
@@ -313,14 +307,19 @@ const ConfigTable = () => {
         style={{ height: '450px' }}
       />
 
-      <div class="icon icon__danger">
-        <div class="tooltip tooltip__dang">Add new details</div>
-        <span onClick={() => setModalOpen(true)}>
-          <i
-            style={{ boxShadow: '3px 3px 5px 6px #ccc', borderRadius: '80px' }}
-            className="fas fa-plus-circle"></i>
-        </span>
-      </div>
+      {showAddButton ? (
+        <div class="icon icon__danger">
+          <div class="tooltip tooltip__dang">Add new details</div>
+          <span onClick={() => setModalOpen(true)}>
+            <i
+              style={{
+                boxShadow: '3px 3px 5px 6px #ccc',
+                borderRadius: '80px',
+              }}
+              className="fas fa-plus-circle"></i>
+          </span>
+        </div>
+      ) : null}
 
       <Modal style={customModalStyles} isOpen={modalOpen} ariaHideApp={false}>
         <div className="info-container">
@@ -350,12 +349,56 @@ const ConfigTable = () => {
                 }}>
                 Start Date{' '}
               </label>
-              <DatePicker
-                selected={new Date(formData.start)}
-                className="date-picker"
+              <select
+                defaultValue={'DEFAULT'}
+                onChange={(e) => handleChange(e)}
                 name="start"
-                onChange={(date) => handleStartChange(date)}
-              />
+                style={{
+                  display: 'block',
+                  padding: '0.3rem',
+                  fontWeight: 'bold',
+                  fontSize: '15px',
+                  width: '205px',
+                  border: '2px solid #435ada',
+                  margin: '12px 0',
+                  color: '#435ada',
+                  borderRadius: '5px',
+                }}>
+                <option value="DEFAULT" disabled>
+                  1
+                </option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+              </select>
             </div>
 
             <div>
@@ -367,12 +410,56 @@ const ConfigTable = () => {
                 }}>
                 End Date{' '}
               </label>
-              <DatePicker
-                selected={new Date(formData.end)}
-                className="date-picker"
+              <select
+                defaultValue={'DEFAULT'}
+                onChange={(e) => handleChange(e)}
                 name="end"
-                onChange={(date) => handleEndChange(date)}
-              />
+                style={{
+                  display: 'block',
+                  padding: '0.3rem',
+                  fontWeight: 'bold',
+                  fontSize: '15px',
+                  width: '205px',
+                  border: '2px solid #435ada',
+                  margin: '12px 0',
+                  color: '#435ada',
+                  borderRadius: '5px',
+                }}>
+                <option value="DEFAULT" disabled>
+                  1
+                </option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+              </select>
             </div>
 
             <div>
@@ -409,7 +496,8 @@ const ConfigTable = () => {
                   borderRadius: '5px',
                   fontWeight: 'bold',
                 }}
-                type="text"
+                type="number"
+                step="0.1"
                 name="val"
                 value={formData.val}
                 placeholder="Enter value"
@@ -470,12 +558,57 @@ const ConfigTable = () => {
                 }}>
                 Start Date{' '}
               </label>
-              <DatePicker
-                selected={new Date(formData.start)}
-                className="date-picker"
+              <select
+                defaultValue={'DEFAULT'}
+                onChange={(e) => handleChange(e)}
+                value={formData.start}
                 name="start"
-                onChange={(date) => handleStartChange(date)}
-              />
+                style={{
+                  display: 'block',
+                  padding: '0.3rem',
+                  fontWeight: 'bold',
+                  fontSize: '15px',
+                  width: '205px',
+                  border: '2px solid #435ada',
+                  margin: '12px 0',
+                  color: '#435ada',
+                  borderRadius: '5px',
+                }}>
+                <option value="DEFAULT" disabled>
+                  1
+                </option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+              </select>
             </div>
 
             <div>
@@ -487,12 +620,57 @@ const ConfigTable = () => {
                 }}>
                 End Date{' '}
               </label>
-              <DatePicker
-                selected={new Date(formData.end)}
-                className="date-picker"
+              <select
+                defaultValue={'DEFAULT'}
+                onChange={(e) => handleChange(e)}
+                value={formData.end}
                 name="end"
-                onChange={(date) => handleEndChange(date)}
-              />
+                style={{
+                  display: 'block',
+                  padding: '0.3rem',
+                  fontWeight: 'bold',
+                  fontSize: '15px',
+                  width: '205px',
+                  border: '2px solid #435ada',
+                  margin: '12px 0',
+                  color: '#435ada',
+                  borderRadius: '5px',
+                }}>
+                <option value="DEFAULT" disabled>
+                  1
+                </option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+              </select>
             </div>
 
             <div>
@@ -529,7 +707,8 @@ const ConfigTable = () => {
                   borderRadius: '5px',
                   fontWeight: 'bold',
                 }}
-                type="text"
+                type="number"
+                step="0.1"
                 name="val"
                 value={formData.val}
                 placeholder="Enter value"
